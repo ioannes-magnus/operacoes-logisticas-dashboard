@@ -1,0 +1,79 @@
+MEDIDAS DAX — Projeto de Portfólio: Operações Logísticas
+Walnir João da Silva e Souza — dados 100% sintéticos
+
+COMO USAR NO POWER BI DESKTOP
+1. Página Inicial > Obter dados > Texto/CSV e importe dados/operacoes_logisticas.csv
+   (ou use o código de power_query_m.txt no Editor Avançado do Power Query).
+2. Renomeie a tabela importada para "movimentacoes".
+3. Modelagem > Nova medida, cole cada medida abaixo, uma por vez.
+4. Formate as medidas de % como Porcentagem (1 casa decimal) e as de valor
+   como Moeda (R$).
+5. Monte os visuais: cartões com os KPIs, barras por centro e por categoria,
+   linha por mês (coluna "mes") e tabela do glossário de indicadores.
+
+--------------------------------------------------------------------
+Total Movimentações =
+COUNTROWS ( movimentacoes )
+
+Valor Movimentado =
+SUM ( movimentacoes[valor_total] )
+
+Quantidade de Itens =
+SUM ( movimentacoes[quantidade] )
+
+Ticket Médio =
+DIVIDE ( [Valor Movimentado], [Total Movimentações] )
+
+Movimentações Concluídas =
+CALCULATE ( [Total Movimentações], movimentacoes[status] = "Concluída" )
+
+% Concluídas =
+DIVIDE ( [Movimentações Concluídas], [Total Movimentações] )
+
+% Canceladas =
+DIVIDE (
+    CALCULATE ( [Total Movimentações], movimentacoes[status] = "Cancelada" ),
+    [Total Movimentações]
+)
+
+Concluídas com Atraso =
+CALCULATE (
+    [Total Movimentações],
+    movimentacoes[status] = "Concluída",
+    movimentacoes[dias_atraso] > 0
+)
+
+% com Atraso =
+DIVIDE ( [Concluídas com Atraso], [Movimentações Concluídas] )
+
+% no Prazo =
+DIVIDE (
+    CALCULATE (
+        [Total Movimentações],
+        movimentacoes[status] = "Concluída",
+        movimentacoes[dias_atraso] = 0
+    ),
+    [Movimentações Concluídas]
+)
+
+Atraso Médio (dias) =
+CALCULATE (
+    AVERAGE ( movimentacoes[dias_atraso] ),
+    movimentacoes[status] = "Concluída",
+    movimentacoes[dias_atraso] > 0
+)
+
+Valor Mês Anterior =
+-- Requer uma tabela de datas relacionada à coluna movimentacoes[data].
+-- Sem tabela de datas, use o visual de linha agrupado pela coluna "mes".
+CALCULATE ( [Valor Movimentado], DATEADD ( movimentacoes[data], -1, MONTH ) )
+--------------------------------------------------------------------
+
+VALORES ESPERADOS (conferência com a base sintética tratada)
+Total Movimentações .... 1.800
+Valor Movimentado ...... R$ 27.475.894,75
+% Concluídas ........... 85,9%
+% com Atraso ........... 21,4%
+% no Prazo ............. 78,6%
+Atraso Médio ........... 6,6 dias
+Ticket Médio ........... R$ 15.264,39

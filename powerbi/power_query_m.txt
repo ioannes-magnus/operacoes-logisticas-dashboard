@@ -1,0 +1,67 @@
+CÓDIGO POWER QUERY (M) — Projeto de Portfólio: Operações Logísticas
+Walnir João da Silva e Souza — dados 100% sintéticos
+
+COMO USAR
+1. No Power BI Desktop: Página Inicial > Transformar dados.
+2. Nova fonte > Consulta em branco.
+3. Página Inicial > Editor Avançado, apague o conteúdo e cole o código abaixo.
+4. Ajuste o caminho do arquivo na primeira linha para onde você salvou
+   dados/operacoes_logisticas.csv no seu computador.
+5. Clique em Concluir, renomeie a consulta para "movimentacoes" e
+   Página Inicial > Fechar e aplicar.
+
+O código lê a base tratada, define os tipos de cada coluna e cria as
+colunas derivadas "mes" e "com_atraso" usadas nos KPIs.
+
+--------------------------------------------------------------------
+let
+    Fonte = Csv.Document(
+        File.Contents("C:\portfolio-dados-walnir\dados\operacoes_logisticas.csv"),
+        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.None]
+    ),
+    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+    Tipos = Table.TransformColumnTypes(
+        Cabecalhos,
+        {
+            {"id_movimentacao", type text},
+            {"data", type date},
+            {"centro_distribuicao", type text},
+            {"categoria_material", type text},
+            {"tipo_movimentacao", type text},
+            {"quantidade", Int64.Type},
+            {"valor_unitario", type number},
+            {"valor_total", type number},
+            {"equipe_responsavel", type text},
+            {"fornecedor", type text},
+            {"status", type text},
+            {"prazo_dias", Int64.Type},
+            {"dias_atraso", Int64.Type},
+            {"mes", type text},
+            {"com_atraso", type logical},
+            {"no_prazo", type logical}
+        }
+    ),
+    // Padronização defensiva, caso a base bruta seja usada no lugar da tratada
+    TextosPadronizados = Table.TransformColumns(
+        Tipos,
+        {
+            {"categoria_material", each Text.Proper(Text.Trim(_)), type text},
+            {"status", each Text.Proper(Text.Trim(_)), type text}
+        }
+    ),
+    // Valor total recalculado para garantir consistência quantidade x unitário
+    ValorRecalculado = Table.AddColumn(
+        TextosPadronizados,
+        "valor_total_conferido",
+        each Number.Round([quantidade] * [valor_unitario], 2),
+        type number
+    )
+in
+    ValorRecalculado
+--------------------------------------------------------------------
+
+OBSERVAÇÃO
+A base tratada já vem limpa do script Python (duplicados removidos, datas
+padronizadas, nulos tratados). Este código mostra como a mesma etapa de
+tratamento seria feita dentro do Power Query, que é o fluxo usado no
+dia a dia de BI.

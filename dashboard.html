@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operações Logísticas — Dashboard de Portfólio (dados sintéticos)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #eef2f6; color: #1c2b3a; }
+  header { background: #1f4e79; color: #fff; padding: 28px 20px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; opacity: .9; }
+  .aviso { background: #fff3cd; border: 1px solid #e6c65c; padding: 12px 16px; margin: 18px auto 0; max-width: 1100px; border-radius: 8px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px; display: grid; gap: 18px; }
+  .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .cartao { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .cartao .rotulo { font-size: 13px; color: #5a6b7c; text-transform: uppercase; letter-spacing: .04em; }
+  .cartao .valor { font-size: 26px; font-weight: 700; margin-top: 6px; color: #1f4e79; }
+  section { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  section h2 { margin-top: 0; font-size: 19px; color: #1f4e79; }
+  .barra-linha { display: grid; grid-template-columns: 170px 1fr 130px; gap: 10px; align-items: center; margin: 8px 0; }
+  .barra-trilho { background: #e3ebf3; border-radius: 6px; height: 20px; }
+  .barra { background: #2e75b6; border-radius: 6px; height: 20px; }
+  .barra-valor { text-align: right; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border-bottom: 1px solid #dbe4ee; padding: 9px; text-align: left; vertical-align: top; }
+  th { background: #1f4e79; color: #fff; }
+  ul { line-height: 1.65; }
+  footer { max-width: 1100px; margin: 0 auto; padding: 0 18px 28px; color: #5a6b7c; font-size: 14px; }
+  @media (max-width: 640px) { .barra-linha { grid-template-columns: 110px 1fr 100px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Operações Logísticas e Controle Patrimonial</h1>
+  <p>Dashboard de portfólio de Walnir João da Silva e Souza — Python, SQL, Excel e Power BI</p>
+</header>
+<div class="aviso"><strong>Dados 100% sintéticos:</strong> base gerada por script para fins de portfólio.
+Não representa dados reais de nenhuma empresa, órgão público ou do Exército Brasileiro.</div>
+<main>
+  <div class="cartoes">
+    <div class="cartao"><div class="rotulo">Movimentações</div><div class="valor">1,800</div></div>
+    <div class="cartao"><div class="rotulo">Valor movimentado</div><div class="valor">R$ 27.475.894,75</div></div>
+    <div class="cartao"><div class="rotulo">Concluídas</div><div class="valor">85,9%</div></div>
+    <div class="cartao"><div class="rotulo">Concluídas no prazo</div><div class="valor">78,6%</div></div>
+    <div class="cartao"><div class="rotulo">Com atraso</div><div class="valor">21,4%</div></div>
+    <div class="cartao"><div class="rotulo">Atraso médio</div><div class="valor">6,6 dias</div></div>
+    <div class="cartao"><div class="rotulo">Ticket médio</div><div class="valor">R$ 15.264,39</div></div>
+    <div class="cartao"><div class="rotulo">Canceladas</div><div class="valor">4,7%</div></div>
+  </div>
+
+  <section>
+    <h2>Valor movimentado por centro de distribuição</h2>
+    <div class="barra-linha"><span class="barra-rotulo">Brasília</span><div class="barra-trilho"><div class="barra" style="width:100.0%"></div></div><span class="barra-valor">R$ 9.253.722,20</span></div><div class="barra-linha"><span class="barra-rotulo">Goiânia</span><div class="barra-trilho"><div class="barra" style="width:65.3%"></div></div><span class="barra-valor">R$ 6.040.644,61</span></div><div class="barra-linha"><span class="barra-rotulo">Anápolis</span><div class="barra-trilho"><div class="barra" style="width:56.7%"></div></div><span class="barra-valor">R$ 5.250.454,06</span></div><div class="barra-linha"><span class="barra-rotulo">Uberlândia</span><div class="barra-trilho"><div class="barra" style="width:46.4%"></div></div><span class="barra-valor">R$ 4.293.371,98</span></div><div class="barra-linha"><span class="barra-rotulo">Palmas</span><div class="barra-trilho"><div class="barra" style="width:28.5%"></div></div><span class="barra-valor">R$ 2.637.701,90</span></div>
+  </section>
+
+  <section>
+    <h2>Valor movimentado por categoria de material</h2>
+    <div class="barra-linha"><span class="barra-rotulo">Equipamentos</span><div class="barra-trilho"><div class="barra" style="width:100.0%"></div></div><span class="barra-valor">R$ 15.667.826,55</span></div><div class="barra-linha"><span class="barra-rotulo">Eletrônicos</span><div class="barra-trilho"><div class="barra" style="width:32.7%"></div></div><span class="barra-valor">R$ 5.129.763,14</span></div><div class="barra-linha"><span class="barra-rotulo">Peças de Reposição</span><div class="barra-trilho"><div class="barra" style="width:18.7%"></div></div><span class="barra-valor">R$ 2.924.993,13</span></div><div class="barra-linha"><span class="barra-rotulo">Ferramentas</span><div class="barra-trilho"><div class="barra" style="width:15.3%"></div></div><span class="barra-valor">R$ 2.393.323,22</span></div><div class="barra-linha"><span class="barra-rotulo">Uniformes</span><div class="barra-trilho"><div class="barra" style="width:5.1%"></div></div><span class="barra-valor">R$ 794.337,98</span></div><div class="barra-linha"><span class="barra-rotulo">Material de Escritório</span><div class="barra-trilho"><div class="barra" style="width:3.6%"></div></div><span class="barra-valor">R$ 565.650,73</span></div>
+  </section>
+
+  <section>
+    <h2>Evolução mensal do valor movimentado (2025)</h2>
+    <svg viewBox="0 0 720 245" width="100%" role="img" aria-label="Gráfico de linha da evolução mensal">
+      <polyline points="40,83 98,115 156,41 215,82 273,118 331,95 389,90 447,30 505,113 564,92 622,61 680,41" fill="none" stroke="#2e75b6" stroke-width="3"/>
+      <text x="40" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">01/25</text><text x="98" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">02/25</text><text x="156" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">03/25</text><text x="215" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">04/25</text><text x="273" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">05/25</text><text x="331" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">06/25</text><text x="389" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">07/25</text><text x="447" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">08/25</text><text x="505" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">09/25</text><text x="564" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">10/25</text><text x="622" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">11/25</text><text x="680" y="232" text-anchor="middle" font-size="11" fill="#5a6b7c">12/25</text>
+    </svg>
+  </section>
+
+  <section>
+    <h2>% de movimentações concluídas com atraso, por centro</h2>
+    <div class="barra-linha"><span class="barra-rotulo">Palmas</span><div class="barra-trilho"><div class="barra" style="width:100.0%"></div></div><span class="barra-valor">32,9%</span></div><div class="barra-linha"><span class="barra-rotulo">Goiânia</span><div class="barra-trilho"><div class="barra" style="width:62.0%"></div></div><span class="barra-valor">20,4%</span></div><div class="barra-linha"><span class="barra-rotulo">Brasília</span><div class="barra-trilho"><div class="barra" style="width:61.7%"></div></div><span class="barra-valor">20,3%</span></div><div class="barra-linha"><span class="barra-rotulo">Uberlândia</span><div class="barra-trilho"><div class="barra" style="width:60.8%"></div></div><span class="barra-valor">20,0%</span></div><div class="barra-linha"><span class="barra-rotulo">Anápolis</span><div class="barra-trilho"><div class="barra" style="width:57.4%"></div></div><span class="barra-valor">18,9%</span></div>
+  </section>
+
+  <section>
+    <h2>Insights</h2>
+    <ul>
+      <li><strong>Equipamentos</strong> concentra 57,0% do valor movimentado — é a categoria que mais merece controle patrimonial e conferência.</li>
+      <li>O centro de <strong>Palmas</strong> tem a maior taxa de atraso (32,9% das concluídas), bem acima da média de 21,4%.</li>
+      <li>Por tipo de movimentação, <strong>Transferência</strong> é o que mais atrasa (37,9%), o que sugere revisar prazos e rotas desse fluxo.</li>
+      <li>Mesmo com 85,9% de conclusão, só 78,6% das concluídas chegam no prazo — o problema não é concluir, é cumprir o prazo.</li>
+      <li>Tratamento de dados: 30 duplicados removidos, 10 quantidades negativas corrigidas e 27 valores unitários preenchidos pela mediana da categoria.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Glossário de indicadores (curadoria de BI)</h2>
+    <table>
+      <tr><th>Indicador</th><th>Definição</th><th>Fórmula</th><th>Fonte</th><th>Responsável</th></tr>
+      <tr><td>Valor movimentado</td><td>Soma do valor de todas as movimentações do período</td><td>SUM(quantidade × valor_unitario)</td><td>Base tratada (CSV/SQLite)</td><td>Analista de operações</td></tr>
+      <tr><td>% concluídas</td><td>Parcela das movimentações com status Concluída</td><td>Concluídas ÷ total × 100</td><td>Campo status</td><td>Equipe de operações</td></tr>
+      <tr><td>% com atraso</td><td>Concluídas com dias_atraso maior que zero</td><td>Atrasadas ÷ concluídas × 100</td><td>Campo dias_atraso</td><td>Analista de operações</td></tr>
+      <tr><td>% no prazo</td><td>Concluídas sem nenhum dia de atraso</td><td>No prazo ÷ concluídas × 100</td><td>Campos status e dias_atraso</td><td>Equipe de operações</td></tr>
+      <tr><td>Atraso médio</td><td>Média de dias de atraso apenas das atrasadas</td><td>AVG(dias_atraso) onde dias_atraso &gt; 0</td><td>Campo dias_atraso</td><td>Analista de operações</td></tr>
+      <tr><td>Ticket médio</td><td>Valor médio por movimentação</td><td>Valor movimentado ÷ nº de movimentações</td><td>Base tratada</td><td>Analista de operações</td></tr>
+    </table>
+  </section>
+</main>
+<footer>Projeto de portfólio com dados sintéticos gerados em Python (semente fixa). Ferramentas: Python/pandas, SQL (SQLite), Excel e Power BI (medidas DAX e Power Query na pasta powerbi/).</footer>
+</body>
+</html>

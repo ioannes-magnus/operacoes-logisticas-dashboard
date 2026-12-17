@@ -1,0 +1,62 @@
+{
+  "relatorio_tratamento": {
+    "linhas_brutas": 1830,
+    "duplicados_removidos": 30,
+    "quantidades_corrigidas": 10,
+    "valores_unitarios_preenchidos": 27,
+    "linhas_tratadas": 1800
+  },
+  "kpis": {
+    "total_movimentacoes": 1800,
+    "valor_total_movimentado": 27475894.75,
+    "quantidade_total_itens": 23354,
+    "ticket_medio": 15264.39,
+    "pct_concluidas": 85.9,
+    "pct_canceladas": 4.7,
+    "pct_com_atraso": 21.4,
+    "atraso_medio_dias": 6.6,
+    "pct_no_prazo": 78.6
+  },
+  "atraso_por_centro_pct": {
+    "Palmas": 32.9,
+    "Goiânia": 20.4,
+    "Brasília": 20.3,
+    "Uberlândia": 20.0,
+    "Anápolis": 18.9
+  },
+  "atraso_por_tipo_pct": {
+    "Transferência": 37.9,
+    "Inventário": 22.3,
+    "Saída": 18.7,
+    "Entrada": 15.9
+  },
+  "valor_por_centro": {
+    "Brasília": 9253722.2,
+    "Goiânia": 6040644.61,
+    "Anápolis": 5250454.06,
+    "Uberlândia": 4293371.98,
+    "Palmas": 2637701.9
+  },
+  "valor_por_categoria": {
+    "Equipamentos": 15667826.55,
+    "Eletrônicos": 5129763.14,
+    "Peças de Reposição": 2924993.13,
+    "Ferramentas": 2393323.22,
+    "Uniformes": 794337.98,
+    "Material de Escritório": 565650.73
+  },
+  "valor_por_mes": {
+    "2025-01": 2237552.23,
+    "2025-02": 1672584.38,
+    "2025-03": 2984353.74,
+    "2025-04": 2248604.6,
+    "2025-05": 1628859.85,
+    "2025-06": 2017928.39,
+    "2025-07": 2110744.55,
+    "2025-08": 3171863.74,
+    "2025-09": 1711649.51,
+    "2025-10": 2080745.29,
+    "2025-11": 2631062.17,
+    "2025-12": 2979946.3
+  }
+}
